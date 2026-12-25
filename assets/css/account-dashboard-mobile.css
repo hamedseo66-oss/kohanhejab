@@ -1,0 +1,273 @@
+@media (max-width: 800px) {
+	.kohan-account {
+		display: flex !important;
+		flex-direction: column !important;
+		grid-template-columns: none !important;
+		grid-template-rows: none !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		box-sizing: border-box !important;
+		gap: 10px;
+		margin: 12px auto 45px;
+		padding: 0 10px;
+	}
+
+	.kohan-account__profile,
+	.kohan-account__nav,
+	.kohan-account__content {
+		width: 100% !important;
+		max-width: 100% !important;
+		box-sizing: border-box !important;
+		grid-column: auto !important;
+		grid-row: auto !important;
+	}
+
+	.kohan-account__content {
+		display: flex !important;
+		flex-direction: column !important;
+	}
+
+	.kohan-account__profile {
+		padding: 16px 12px;
+		border-radius: 12px;
+	}
+
+	.kohan-account__avatar {
+		width: 64px;
+		height: 64px;
+		margin-bottom: 8px;
+		font-size: 26px;
+	}
+
+	.kohan-account__nav {
+		display: grid !important;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0;
+		border-radius: 12px;
+	}
+
+	.kohan-account__nav a {
+		min-height: 44px;
+		justify-content: center;
+		padding: 10px 8px;
+		font-size: 11px;
+		text-align: center;
+	}
+
+	.kohan-account__nav a:last-child {
+		margin: 8px;
+		grid-column: 1 / -1;
+	}
+
+	.kohan-account__notice {
+		gap: 7px;
+		min-height: 0;
+		padding: 12px;
+		font-size: 11px;
+		line-height: 1.9;
+	}
+
+	.kohan-account__summary {
+		grid-template-columns: 1fr;
+		gap: 8px;
+	}
+
+	.kohan-account__summary article {
+		grid-template-columns: 38px 1fr;
+		column-gap: 9px;
+		padding: 11px 13px;
+		text-align: right;
+	}
+
+	.kohan-account__summary article > span {
+		grid-row: span 2;
+		margin: 0;
+	}
+
+	.kohan-account__summary strong {
+		font-size: 13px;
+	}
+
+	.kohan-account__panel {
+		padding: 14px;
+		border-radius: 10px;
+	}
+
+	.kohan-account__panel header {
+		align-items: flex-start;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+
+	.kohan-account__panel h2 {
+		font-size: 14px;
+	}
+
+	.kohan-account__panel header a {
+		font-size: 10px;
+	}
+
+	.kohan-account__orders > div {
+		grid-template-columns: 1fr;
+		gap: 5px;
+		padding: 12px 0;
+		line-height: 1.8;
+	}
+
+	.kohan-account__details {
+		grid-template-columns: 1fr;
+	}
+
+	.kohan-account__details div,
+	.kohan-account__details div:nth-child(odd) {
+		border-left: 0;
+		border-bottom: 1px solid #eee8e2;
+	}
+
+	.kohan-account__details div:last-child {
+		border-bottom: 0;
+	}
+
+	.kohan-account__address p {
+		min-height: 0;
+		margin-top: 12px;
+		padding: 12px;
+		font-size: 11px;
+		line-height: 2;
+		overflow-wrap: anywhere;
+	}
+
+	.kohan-account__recent > div {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+	}
+
+	.kohan-account__recent > div > a {
+		min-width: 0;
+		padding: 8px 5px;
+		font-size: 9px;
+	}
+
+	.kohan-account__recent img {
+		width: 65px;
+		height: 76px;
+	}
+}
+
+/* The logged-in dashboard currently rendered by the Faraz/Woodmart account
+ * component uses dashboard_* classes instead of the theme's kohan-account
+ * markup. Keep that existing data source, but force a real one-column mobile
+ * layout when the component is present. */
+@media (max-width: 800px) {
+	.dashboard_container {
+		display: flex !important;
+		flex-direction: column !important;
+		align-items: stretch !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		box-sizing: border-box !important;
+		gap: 12px !important;
+		margin: 0 !important;
+		padding: 0 10px 24px !important;
+		overflow: visible !important;
+	}
+
+	.dashboard_side_elementor,
+	.dashboard_side,
+	.dashboard_main {
+		width: 100% !important;
+		max-width: 100% !important;
+		min-width: 0 !important;
+		box-sizing: border-box !important;
+		margin: 0 !important;
+		transform: none !important;
+		inset: auto !important;
+	}
+
+	.dashboard_side_elementor {
+		order: 1 !important;
+	}
+
+	.dashboard_side {
+		padding: 14px 10px !important;
+		border-radius: 14px !important;
+	}
+
+	.dashboard_avatar {
+		width: 70px !important;
+		height: 70px !important;
+		margin: 0 auto 8px !important;
+	}
+
+	.dashboard_menu {
+		display: grid !important;
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		gap: 6px !important;
+		box-sizing: border-box !important;
+	}
+
+	.dashboard_menu__item {
+		min-width: 0 !important;
+		min-height: 42px !important;
+		box-sizing: border-box !important;
+	}
+
+	.dashboard_menu > .btn,
+	.dashboard_side .dashboard_menu > a.btn {
+		grid-column: 1 / -1 !important;
+		width: 100% !important;
+		box-sizing: border-box !important;
+		margin-top: 4px !important;
+	}
+
+	.dashboard_main {
+		order: 2 !important;
+		display: flex !important;
+		flex-direction: column !important;
+		gap: 10px !important;
+	}
+
+	.dashboard_main .white_card,
+	.dashboard_main .items_container--3,
+	.dashboard_main .items_container--2,
+	.dashboard_main .outline_card {
+		width: 100% !important;
+		max-width: 100% !important;
+		min-width: 0 !important;
+		box-sizing: border-box !important;
+	}
+
+	.dashboard_main .items_container--3,
+	.dashboard_main .items_container--2 {
+		display: grid !important;
+		grid-template-columns: 1fr !important;
+		gap: 10px !important;
+		margin: 0 !important;
+	}
+
+	.dashboard_main .main_dashboard__head {
+		width: 100% !important;
+		min-height: 0 !important;
+		box-sizing: border-box !important;
+		padding: 12px !important;
+		gap: 8px !important;
+	}
+
+	.dashboard_main .box_with__icon,
+	.dashboard_main .card_header {
+		min-width: 0 !important;
+		box-sizing: border-box !important;
+	}
+
+	.dashboard_main .card_header {
+		flex-wrap: wrap !important;
+		gap: 8px !important;
+	}
+
+	.dashboard_main img {
+		max-width: 100% !important;
+		height: auto !important;
+	}
+}

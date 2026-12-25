@@ -1,0 +1,31 @@
+/* Shared product-grid status styling. Keep unavailable products visually distinct. */
+.kohan-loop-stock,
+.product-stock-status {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 34px;
+	margin-top: 10px;
+	padding: 7px 10px;
+	border: 1px solid #e3a9ae !important;
+	border-radius: 999px;
+	background: #fff1f2 !important;
+	color: #a51a35 !important;
+	font: inherit;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1.4;
+	white-space: nowrap;
+	cursor: not-allowed !important;
+	transform: none !important;
+}
+
+@media (max-width: 700px) {
+	.kohan-loop-stock,
+	.product-stock-status {
+		min-height: 32px;
+		padding: 6px 8px;
+		font-size: 10px;
+	}
+}

@@ -1,0 +1,22 @@
+# Local connection details and credentials.
+[Ff][Tt][Pp].txt
+.env
+.env.*
+wp-config*.php
+*.pem
+*.key
+
+# Database backups and local runtime files.
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.log
+tmp/
+
+# Editor and operating-system files.
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

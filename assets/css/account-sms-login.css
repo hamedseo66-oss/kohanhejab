@@ -1,0 +1,7 @@
+.account-login-card--sms-only{width:min(100%,520px)}
+.account-sms-form{width:100%}
+.account-sms-form .kohan-sms-login-box,.account-sms-form .kohan-smsir-login-box{width:100%;margin:0;padding:0;border-radius:0;background:transparent;box-shadow:none}
+.account-sms-form form{margin:0}
+.account-sms-form input:not([type="checkbox"]):not([type="submit"]),.account-sms-form select{width:100%;min-height:46px;border:1px solid #e2d9d3;border-radius:10px;background:#fff;color:#433b37;font:inherit}
+.account-sms-form button,.account-sms-form input[type="submit"]{width:100%;min-height:47px;border:0;border-radius:10px;background:#960a3b;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.account-sms-form button:hover,.account-sms-form input[type="submit"]:hover{background:#73042c}
