@@ -603,6 +603,30 @@ function kohan_hejab_purge_special_offers_cache() {
 }
 add_action( 'woocommerce_product_set_visibility', 'kohan_hejab_purge_special_offers_cache' );
 
+/** Match product categories directly instead of expanding their descendants. */
+function kohan_hejab_direct_category_tax_clauses( $clauses ) {
+	foreach ( $clauses as $key => $clause ) {
+		if ( ! is_array( $clause ) ) {
+			continue;
+		}
+		if ( ! isset( $clause['taxonomy'] ) ) {
+			$clauses[ $key ] = kohan_hejab_direct_category_tax_clauses( $clause );
+		} elseif ( 'product_cat' === $clause['taxonomy'] ) {
+			$clauses[ $key ]['include_children'] = false;
+		}
+	}
+	return $clauses;
+}
+
+/** Apply direct category membership before WordPress builds the archive SQL. */
+function kohan_hejab_direct_category_archive_query( $query ) {
+	if ( is_admin() || ! $query->is_main_query() || ! $query->is_tax( 'product_cat' ) || ! $query->tax_query instanceof WP_Tax_Query ) {
+		return;
+	}
+	$query->tax_query->queries = kohan_hejab_direct_category_tax_clauses( $query->tax_query->queries );
+}
+add_action( 'parse_tax_query', 'kohan_hejab_direct_category_archive_query', 30 );
+
 /**
  * Load an additional product-category page for the infinite-scroll controller.
  */
@@ -633,9 +657,10 @@ function kohan_hejab_load_category_products() {
 
 	$base_tax_query = array(
 		array(
-			'taxonomy' => 'product_cat',
-			'field'    => 'term_id',
-			'terms'    => array( $term->term_id ),
+			'taxonomy'         => 'product_cat',
+			'field'            => 'term_id',
+			'terms'            => array( $term->term_id ),
+			'include_children' => false,
 		),
 	);
 	if ( 'special-offers' === $term->slug ) {
